@@ -7,7 +7,7 @@
   "dependencyDashboard": true,
   "dependencyDashboardApproval": true,
   "prConcurrentLimit": 3,
-  "enabledManagers": ["npm", "pnpm", "pip_requirements"],
+  "enabledManagers": ["npm", "pip_requirements"],
   "vulnerabilityAlerts": {
     "dependencyDashboardApproval": true
   }
