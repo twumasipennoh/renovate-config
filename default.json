@@ -5,10 +5,35 @@
   ],
   "schedule": ["every weekend"],
   "dependencyDashboard": true,
-  "dependencyDashboardApproval": true,
   "prConcurrentLimit": 3,
   "enabledManagers": ["npm", "pip_requirements"],
+  "packageRules": [
+    {
+      "description": "Dev-dependency patch/minor updates: low risk, CI-gated, automerge without manual review.",
+      "matchUpdateTypes": ["patch", "minor"],
+      "matchDepTypes": ["devDependencies"],
+      "automerge": true,
+      "automergeType": "pr",
+      "minimumReleaseAge": "3 days",
+      "dependencyDashboardApproval": false
+    },
+    {
+      "description": "Prod-dependency patch/minor updates: still CI-gated but higher blast radius than devDeps, so keep manual dashboard approval for this first pass.",
+      "matchUpdateTypes": ["patch", "minor"],
+      "matchDepTypes": ["dependencies"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Major updates: always require explicit manual review, never automerge.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    }
+  ],
   "vulnerabilityAlerts": {
-    "dependencyDashboardApproval": true
+    "automerge": true,
+    "dependencyDashboardApproval": false,
+    "minimumReleaseAge": "0 days"
   }
 }
