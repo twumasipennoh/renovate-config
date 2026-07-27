@@ -32,8 +32,6 @@
     }
   ],
   "vulnerabilityAlerts": {
-    "automerge": true,
-    "dependencyDashboardApproval": false,
-    "minimumReleaseAge": "0 days"
+    "dependencyDashboardApproval": true
   }
 }
